@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 14 ≤ n → graphCubic G → graphKConnected G 2 →\n    ∃ T : SimpleGraph (Fin n), T ≤ G ∧ T.IsTree ∧ 85 * graphLeafCount T ≤ 13 * n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5cc59ba568403304973ed22426f8a1d70d5e183c",
+  "reading": {
+    "en": {
+      "contribution": "This result supplies the precise graph-theoretic assertion stated in lemma 3.2.",
+      "credit": "Hojin Chu and Shinya Fujita, Removable matchings in cubic graphs, arXiv version one, December 2026.",
+      "motivation": "This result supplies the precise graph-theoretic assertion stated in lemma 3.2.",
+      "statement": "Every two-vertex-connected cubic graph of order $n\\ge 14$ has a spanning tree with at most $13n/85$ leaves.",
+      "title": "Cubic spanning-tree leaf bound under two-vertex connectivity"
+    },
+    "zh": {
+      "contribution": "该条核对原文给出的图论结论及其量词。",
+      "credit": "Hojin Chu 与 Shinya Fujita，《三正则图中的可移除匹配》，二〇二六年十二月首版 arXiv 预印本。",
+      "motivation": "该条核对原文给出的图论结论及其量词。",
+      "statement": "每个阶为 $n\\ge 14$ 的二点连通三正则图，都有一棵叶数至多为 $13n/85$ 的生成树。",
+      "title": "二点连通三正则图的生成树叶数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-061859-2BD7-TwoConnectedCubicMinimumLeafBound",
+  "review_scope": {
+    "boundary_cases": "Check the exact order threshold and integer rounding in the statement where applicable. A cubic graph with four vertices is the complete graph.",
+    "correspondence": {
+      "conclusion": "Every two-vertex-connected cubic graph of order $n\\ge 14$ has a spanning tree with at most $13n/85$ leaves.",
+      "correspondence": "This result supplies the precise graph-theoretic assertion stated in lemma 3.2.",
+      "definitions": "The selected target file gives the finite graph definitions.",
+      "hypotheses": "Graphs, connectivity and matchings have the scope stated in this result. The order is the number of vertices. The vertex and edge versions of connectivity use their respective deletion rules.",
+      "reviewer": "site-review-NpFRbRFpAhfyWjVqnRD7dbflmA91d2AB5I3pl_oQ1SM",
+      "scope": "Page 5, Lemma 3.2",
+      "source_statement": "Every"
+    },
+    "dependencies": "Mathlib finite sets, graphs and walks. Multigraph targets label individual edges.",
+    "domains": "Finite vertex sets. Multigraph edge identities and weight domains are explicit where used.",
+    "nonvacuity": "Complete and bipartite cubic graphs supply simple finite controls. Larger-order universal claims quantify every graph above the threshold.",
+    "preparer": "site-publication-5cc59ba568403304973ed22426f8a1d70d5e183c",
+    "reviewer": "site-review-NpFRbRFpAhfyWjVqnRD7dbflmA91d2AB5I3pl_oQ1SM",
+    "source_sha256": "a73c51eece59ba41a961acd054aa9b57c8872c871806ba52017cc158b2e3143f",
+    "target_digest": "25e17fc21334593c093bdb3418c0868863e31b55f274eef70f948eed06b4b140"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hojin Chu",
+      "Shinya Fujita"
+    ],
+    "locator": "Page 5, Lemma 3.2",
+    "path": "README.md",
+    "prior_credit": "Goedgebeur, Ozeki, Van Cleemput and Wiener proved the leaf bound. Chu and Fujita use the required order range.",
+    "revision": "5cc59ba568403304973ed22426f8a1d70d5e183c",
+    "sha256": "a73c51eece59ba41a961acd054aa9b57c8872c871806ba52017cc158b2e3143f"
+  },
+  "source_digest": "a73c51eece59ba41a961acd054aa9b57c8872c871806ba52017cc158b2e3143f",
+  "sources": {
+    "README.md": {
+      "sha256": "a73c51eece59ba41a961acd054aa9b57c8872c871806ba52017cc158b2e3143f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\ndef graphCubic {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ v : Fin n, (G.neighborSet v).ncard = 3\n\ndef graphKConnected {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  k < n ∧ ∀ S : Finset (Fin n), S.card < k →\n    (G.induce ((S : Set (Fin n))ᶜ)).Connected\n\nnoncomputable def graphLeafCount {n : ℕ} (T : SimpleGraph (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun v => (T.neighborSet v).ncard = 1)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 14 ≤ n → graphCubic G → graphKConnected G 2 →\n    ∃ T : SimpleGraph (Fin n), T ≤ G ∧ T.IsTree ∧ 85 * graphLeafCount T ≤ 13 * n\n",
+    "state": "preparing",
+    "target_digest": "25e17fc21334593c093bdb3418c0868863e31b55f274eef70f948eed06b4b140"
+  },
+  "target_id": "proposition"
+}
