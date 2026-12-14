@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first permitted order fourteen, the inequality allows at most two leaves.",
+      "clause": "source-claim",
+      "conclusion": "Multiplication by the positive integer eighty-five gives the exact rational bound on the integral leaf count.",
+      "definitions": "The graph comparison and IsTree describe a spanning tree, and the leaf count is the number of degree-one vertices.",
+      "dependencies": "The result is a direct specialization of the stronger cited theorem on minimum leaf number. Mathlib supplies the graph representation.",
+      "hypotheses": "Two-vertex connectivity and the stated lower bound on graph order are matched in the Lean hypotheses.",
+      "nonvacuity": "The seven-prism is a cubic two-connected graph of order fourteen with a Hamilton cycle, which gives a path with two leaves.",
+      "quantifiers": "The proposition quantifies over every two-vertex-connected finite simple cubic graph of order at least fourteen.",
+      "scope_and_credit": "The original bound is attributed to Goedgebeur, Ozeki, Van Cleemput and Wiener, Theorem 3.1 of arXiv 1806.04451 version one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4238449beed0e23a690f82928b5aa75fabea4852cfb3fe2af398ceb51063cb2",
+  "repository": "lean4human/L4H-20261214-061859-2BD7-TwoConnectedCubicMinimumLeafBound",
+  "reviewer_operation": "site-review-NpFRbRFpAhfyWjVqnRD7dbflmA91d2AB5I3pl_oQ1SM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The proposition quantifies over every two-vertex-connected finite simple cubic graph of order at least fourteen. The graph comparison and IsTree describe a spanning tree, and the leaf count is the number of degree-one vertices. Two-vertex connectivity and the stated lower bound on graph order are matched in the Lean hypotheses. Multiplication by the positive integer eighty-five gives the exact rational bound on the integral leaf count. At the first permitted order fourteen, the inequality allows at most two leaves. The seven-prism is a cubic two-connected graph of order fourteen with a Hamilton cycle, which gives a path with two leaves.",
+  "source_digest": "a73c51eece59ba41a961acd054aa9b57c8872c871806ba52017cc158b2e3143f",
+  "target_id": "proposition"
+}
